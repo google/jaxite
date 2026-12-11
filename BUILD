@@ -445,6 +445,7 @@ cpu_gpu_tpu_test(
 py_test(
     name = "lut_test",
     srcs = ["jaxite/jaxite_bool/lut_test.py"],
+    # type_checking = False,
     deps = [
         ":jaxite",
         "@abseil-py//absl/testing:absltest",
@@ -492,6 +493,7 @@ py_test(
     size = "small",
     timeout = "moderate",
     srcs = ["jaxite/jaxite_ckks/rns_test.py"],
+    # type_checking = False,
     deps = [
         ":jaxite_ckks",
         "@abseil-py//absl/testing:absltest",
@@ -509,6 +511,7 @@ py_test(
     size = "small",
     timeout = "moderate",
     srcs = ["jaxite/jaxite_ckks/rns_utils_test.py"],
+    # type_checking = False,
     deps = [
         ":jaxite_ckks",
         "@abseil-py//absl/testing:absltest",
@@ -603,6 +606,7 @@ py_test(
     size = "small",
     timeout = "moderate",
     srcs = ["jaxite/jaxite_ckks/math_test.py"],
+    # type_checking = False,
     deps = [
         ":jaxite_ckks",
         "@abseil-py//absl/testing:absltest",
@@ -617,6 +621,7 @@ py_test(
     name = "key_switching_key_test",
     size = "small",
     srcs = ["jaxite/jaxite_ckks/key_switching_key_test.py"],
+    # type_checking = False,
     deps = [
         ":jaxite_ckks",
         "@abseil-py//absl/testing:absltest",
@@ -631,6 +636,7 @@ py_test(
     name = "key_gen_test",
     size = "small",
     srcs = ["jaxite/jaxite_ckks/key_gen_test.py"],
+    # type_checking = False,
     deps = [
         ":jaxite_ckks",
         "@abseil-py//absl/testing:absltest",
@@ -643,6 +649,7 @@ py_test(
     size = "small",
     timeout = "long",
     srcs = ["jaxite/jaxite_ckks/encode_test.py"],
+    # type_checking = False,
     deps = [
         ":jaxite_ckks",
         "@abseil-py//absl/testing:absltest",
@@ -673,6 +680,7 @@ py_test(
     size = "small",
     timeout = "long",
     srcs = ["jaxite/jaxite_ckks/encrypt_test.py"],
+    # type_checking = False,
     deps = [
         ":jaxite_ckks",
         "@abseil-py//absl/testing:absltest",
