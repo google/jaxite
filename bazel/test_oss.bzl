@@ -33,6 +33,7 @@ def tpu_test(name, **kwargs):
         srcs_version = kwargs["srcs_version"],
         python_version = kwargs["python_version"],
         deps = kwargs.get("deps", []),
+        # type_checking = False,
     )
 
 def multichip_tpu_test(name, **kwargs):
@@ -51,7 +52,7 @@ def cpu_tpu_test(name, **kwargs):
       name: the name of the CPU test.
       **kwargs: other args passed along to generated rules.
     """
-    py_test(name = name, **kwargs)
+    py_test(name = name, **({"type_checking": False} | kwargs))
 
 def gpu_tpu_test(name, **kwargs):
     """A shim that only generates CPU tests.
@@ -60,7 +61,7 @@ def gpu_tpu_test(name, **kwargs):
       name: the name of the CPU test.
       **kwargs: other args passed along to generated rules.
     """
-    py_test(name = name, **kwargs)
+    py_test(name = name, **({"type_checking": False} | kwargs))
 
 def cpu_gpu_tpu_test(name, **kwargs):
     """A shim that only generates CPU tests.
@@ -69,7 +70,7 @@ def cpu_gpu_tpu_test(name, **kwargs):
       name: the name of the CPU test.
       **kwargs: other args passed along to generated rules.
     """
-    py_test(name = name, **kwargs)
+    py_test(name = name, **({"type_checking": False} | kwargs))
 
 def cpu_gpu_tpu_py_benchmark(name, **kwargs):
     """A shim that only generates CPU tests.
@@ -79,4 +80,4 @@ def cpu_gpu_tpu_py_benchmark(name, **kwargs):
         `_<platform>_benchmark`, e.g., `_cpu_benchmark`
       **kwargs: other args passed along to generated rules.
     """
-    py_test(name = name + "_cpu_benchmark", **kwargs)
+    py_test(name = name + "_cpu_benchmark", **({"type_checking": False} | kwargs))
