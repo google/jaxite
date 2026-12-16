@@ -167,14 +167,13 @@ class BoolBasicOperationsTest(parameterized.TestCase):
     v0 = True
     v1 = False
 
-    # pylint: disable=protected-access
-    modified_boolean_params = self.boolean_params
-    modified_boolean_params._ks_decomp_params = (
-        decomposition.DecompositionParameters(
+    modified_boolean_params = bool_params.Parameters(
+        scheme_params=self.boolean_params.scheme_params,
+        ks_decomp_params=decomposition.DecompositionParameters(
             log_base=decomp_log_base, level_count=l
-        )
+        ),
+        bs_decomp_params=self.boolean_params.bs_decomp_params,
     )
-    # pylint: enable=protected-access
     # Make sure we are using 128-bit security for RNGs
     lwe_rng_128_bit_security = bool_params.get_lwe_rng_for_128_bit_security(1)
     rlwe_rng_128_bit_security = bool_params.get_rlwe_rng_for_128_bit_security(1)
@@ -211,14 +210,13 @@ class BoolBasicOperationsTest(parameterized.TestCase):
     # Testing bsk using a chained add: F and F and F
     # This test should fail for b=4, L=5
 
-    # pylint: disable=protected-access
-    modified_boolean_params = self.boolean_params
-    modified_boolean_params._bs_decomp_params = (
-        decomposition.DecompositionParameters(
+    modified_boolean_params = bool_params.Parameters(
+        scheme_params=self.boolean_params.scheme_params,
+        ks_decomp_params=self.boolean_params.ks_decomp_params,
+        bs_decomp_params=decomposition.DecompositionParameters(
             log_base=decomp_log_base, level_count=l
-        )
+        ),
     )
-    # pylint: enable=protected-access
     # Make sure we are using 128-bit security for RNGs
     lwe_rng_128_bit_security = bool_params.get_lwe_rng_for_128_bit_security(1)
     rlwe_rng_128_bit_security = bool_params.get_rlwe_rng_for_128_bit_security(1)
