@@ -320,7 +320,7 @@ cpu_gpu_tpu_test(
     size = "small",
     timeout = "moderate",
     srcs = ["jaxite/jaxite_cggi/lwe_test.py"],
-    shard_count = 50,
+    shard_count = 5,
     deps = [
         ":jaxite",
         ":test_utils",
@@ -353,7 +353,7 @@ cpu_gpu_tpu_test(
     name = "bootstrap_test",
     size = "large",
     srcs = ["jaxite/jaxite_cggi/bootstrap_test.py"],
-    shard_count = 50,
+    shard_count = 10,
     deps = [
         ":jaxite",
         ":test_utils",
@@ -400,7 +400,7 @@ cpu_gpu_tpu_test(
     name = "key_switch_test",
     size = "large",
     srcs = ["jaxite/jaxite_cggi/key_switch_test.py"],
-    shard_count = 50,
+    shard_count = 5,
     deps = [
         ":jaxite",
         ":test_utils",
@@ -429,7 +429,7 @@ cpu_gpu_tpu_test(
     size = "small",
     timeout = "moderate",
     srcs = ["jaxite/jaxite_cggi/rgsw_test.py"],
-    shard_count = 10,
+    shard_count = 2,
     deps = [
         ":jaxite",
         ":test_utils",
@@ -456,7 +456,7 @@ tpu_test(
     name = "jaxite_bool_test",
     size = "large",
     srcs = ["jaxite/jaxite_bool/jaxite_bool_test.py"],
-    shard_count = 50,
+    shard_count = 20,
     deps = [
         ":jaxite",
         "@abseil-py//absl/testing:absltest",
@@ -468,7 +468,7 @@ gpu_tpu_test(
     name = "jaxite_bool_multigate_test",
     size = "large",
     srcs = ["jaxite/jaxite_bool/jaxite_bool_multigate_test.py"],
-    shard_count = 20,
+    shard_count = 10,
     deps = [
         ":jaxite",
         "@abseil-py//absl/testing:absltest",
@@ -525,7 +525,7 @@ cpu_gpu_tpu_test(
     size = "small",
     timeout = "long",
     srcs = ["jaxite/jaxite_ckks/basis_conversion_test.py"],
-    shard_count = 10,
+    shard_count = 2,
     deps = [
         ":jaxite_ckks",
         "@abseil-py//absl/testing:absltest",
