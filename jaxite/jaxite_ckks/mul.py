@@ -477,11 +477,11 @@ class Mul:
         ks_res1 = prod_a.astype(jnp.uint64)
       else:
         ks_res0 = ks_res0 + prod_b.astype(jnp.uint64)
-        ks_res1 = ks_res1 + prod_a.astype(jnp.uint64)
+        ks_res1 = ks_res1 + prod_a.astype(jnp.uint64)  # pyrefly: ignore[unsupported-operation]
 
     # Apply modulo reduction once after the loop
-    ks_res0 = barrett.modular_reduction(ks_res0, self.full_barrett_constants)
-    ks_res1 = barrett.modular_reduction(ks_res1, self.full_barrett_constants)
+    ks_res0 = barrett.modular_reduction(ks_res0, self.full_barrett_constants)  # pyrefly: ignore[bad-argument-type]
+    ks_res1 = barrett.modular_reduction(ks_res1, self.full_barrett_constants)  # pyrefly: ignore[bad-argument-type]
 
     keyswitch_core_res = jnp.concatenate(
         [ks_res0, ks_res1], axis=-3

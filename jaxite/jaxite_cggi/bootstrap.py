@@ -403,7 +403,7 @@ def jit_external_product(
       rlwe_ct, decomposition_params
   )
   if use_bat:
-    return polymul_kernel.negacyclic_vector_matrix_polymul_bat(
+    return polymul_kernel.negacyclic_vector_matrix_polymul_bat(  # pyrefly: ignore[bad-return]
         decomposed_rlwe, rgsw_ct
     )
   else:
